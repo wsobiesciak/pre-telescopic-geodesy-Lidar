@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite both the repository and the associated methodological preprints below."
+type: software
+title: "pre-telescopic-geodesy-lidar: Hierarchical GIS/LiDAR Screening Pipeline for Pre-Telescopic Sightline Equalization and Modular Metrology"
+authors:
+  - family-names: "Sobieściak"
+    given-names: "Wojciech"
+    orcid: "https://orcid.org/0009-0004-7752-3595"
+    affiliation: "Independent Researcher, Poland"
+version: 1.0.0
+date-released: 2026-12-18
+license: GPL-3.0-only
+keywords:
+  - "historical geodesy"
+  - "remote sensing archaeology"
+  - "LiDAR"
+  - "Circle of Apollonius"
+  - "optical sightline equalization"
+  - "modular metrology"
+references:
+  - type: article
+    title: "Optical Sightlines, Triangulation Baselines, and Iterative Elevation Calibration Across the Memphite Necropolis (Giza, Saqqara, and Dahshur)"
+    authors:
+      - family-names: "Sobieściak"
+        given-names: "Wojciech"
+        orcid: "https://orcid.org/0009-0004-7752-3595"
+    year: 2026
+    doi: "10.5281/zenodo.25022733"
+  - type: article
+    title: "Optical Sightline Equalization, Orthogonal Survey Frames, and Sacred Horizon Geometry Across the Tiwanaku Ceremonial Complex (Bolivia)"
+    authors:
+      - family-names: "Sobieściak"
+        given-names: "Wojciech"
+        orcid: "https://orcid.org/0009-0004-7752-3595"
+    year: 2026
+    doi: "10.5281/zenodo.25255698"
+  - type: article
+    title: "Optical Sightline Equalization, Circle of Apollonius Geometry, and Sacred Horizon Alignments Across Teotihuacán (Mexico)"
+    authors:
+      - family-names: "Sobieściak"
+        given-names: "Wojciech"
+        orcid: "https://orcid.org/0009-0004-7752-3595"
+    year: 2026
+    doi: "10.5281/zenodo.25361958"
