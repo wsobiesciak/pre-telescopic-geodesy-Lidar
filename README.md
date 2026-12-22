@@ -1,6 +1,6 @@
 # Pre-Telescopic Geodesy & LiDAR Screening Pipeline
 
-Hierarchical five-stage GIS/LiDAR screening script (`geodetic_screening_v2.py`) for detecting long linear terrain features, filtering candidate survey axes through a shared modular core, classifying base-11 and base-3 families, checking modular length multiples, and evaluating 3D Circle of Apollonius sightline equalization with Earth curvature and atmospheric refraction.
+Hierarchical six-stage GIS/LiDAR screening script (`geodetic_screening_v2.py`) for detecting long linear terrain features, filtering candidate survey axes through a shared modular core, classifying base-11 and base-3 families, checking modular length multiples, evaluating 3D Circle of Apollonius sightline equalization with Earth curvature and atmospheric refraction, and routing cardinal fallback frames.
 
 ## Pipeline Overview
 
@@ -9,6 +9,7 @@ Hierarchical five-stage GIS/LiDAR screening script (`geodetic_screening_v2.py`) 
 3. **Stage 3 (`stage3_branch_classification`)** — Classifies neighboring lines into Branch A (base-11 sequence `33, 44, 77` and integer offset ratios `3:4`, `4:7`, `1:3`) or Branch B (base-3 sequence `9, 15, 18` and ratios `1:2`, `2:3`, `3:5`).
 4. **Stage 4 (`stage4_targeted_metrology`)** — Tests segment lengths against expected multiples of the matched branch.
 5. **Stage 5 (`stage5_apollonius_sightline_test`)** — Checks 3D apparent vertical elevation equalization across Earth curvature and refraction.
+6. **Stage 6 (`stage6_cardinal_fallback`)** — Evaluates orthogonal cardinal frames (e.g., 1:2 frames) when a site bypasses the oblique Stage 2 gate.
 
 Mathematical parameter definitions and heuristic thresholds are documented in [`docs/metrology_spec.md`](docs/metrology_spec.md).
 
@@ -24,12 +25,18 @@ pip install -r requirements.txt
 python geodetic_screening_v2.py
 ```
 
+## Development Roadmap (`v1.0.0` → `v1.1.0`)
+
+Release **`v1.0.0`** archives the six-stage screening pipeline (`geodetic_screening_v2.py`) supporting the oblique `LCM(3, 11) = 33` gate (`18° / 198°` and `108° / 288°`), `base-11` and `base-3` modular branching, cardinal fallback routing, and 3D Circle of Apollonius / perpendicular-bisector sightline equalization.
+
+Planned extensions for **`v1.1.0`**—including a coordinate-free **`base-60` metrological & vertex-deflection module** for flat alluvial plains, optional **Stage 7 lateral 3D candidate reduction**, and multi-board DEM/LiDAR tile processing—are outlined in [`ROADMAP.md`](ROADMAP.md).
+
 ## Author & Related Preprints
 
 - **Author:** Wojciech Sobieściak (Independent Researcher, Poland)
 - **ORCID:** [0009-0004-7752-3595](https://orcid.org/0009-0004-7752-3595)
 - **Contact:** `w.sobiesciak.research@gmail.com`
-- **Memphite Necropolis (Egypt):** https://doi.org/10.5281/zenodo.25022733
+- **Memphite Necropolis (Egypt, v2.0):** https://doi.org/10.5281/zenodo.25022733
 - **Tiwanaku (Bolivia):** https://doi.org/10.5281/zenodo.25255698
 - **Teotihuacán (Mexico):** https://doi.org/10.5281/zenodo.25361958
 
