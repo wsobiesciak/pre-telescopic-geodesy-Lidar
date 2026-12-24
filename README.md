@@ -39,6 +39,7 @@ Planned extensions for **`v1.1.0`**—including a coordinate-free **`base-60` me
 - **Memphite Necropolis (Egypt, v2.0):** https://doi.org/10.5281/zenodo.25022733
 - **Tiwanaku (Bolivia):** https://doi.org/10.5281/zenodo.25255698
 - **Teotihuacán (Mexico):** https://doi.org/10.5281/zenodo.25361958
+- **Southern Mesopotamia (Uruk–Larsa & Ur–Eridu):** https://doi.org/10.5281/zenodo.25584687
 
 ## License & Commercial Licensing
 
