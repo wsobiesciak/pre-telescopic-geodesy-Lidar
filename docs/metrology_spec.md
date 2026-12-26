@@ -38,5 +38,3 @@ This document separates **heuristic screening constants** used by `geodetic_scre
   1. Orthogonal pair near `0° / 180° ± 1.0°` and `90° / 270° ± 1.0°`.
   2. Segment length ratio `1:2` (`2.0 ± 5%`).
   3. Positive Stage 5 3D sightline test.
-
-3. **Connected-component reduction (`scipy.ndimage.label`):** Group touching `True` pixels in `cand` into connected clusters (`labeled, n = label(cand)`), select the single minimum-error pixel (`argmin(err)`) inside each cluster, sort candidates ascending by `err`, and truncate to `top_k` (default `10`).
