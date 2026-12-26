@@ -39,12 +39,4 @@ This document separates **heuristic screening constants** used by `geodetic_scre
   2. Segment length ratio `1:2` (`2.0 ± 5%`).
   3. Positive Stage 5 3D sightline test.
 
-## 5. Planned Specification (`v1.1.0` — Not Executed in `v1.0.0`): Stage 7 Cluster-Reduced 3D Lateral Scan
-
-> **Implementation status:** Specification only. `geodetic_screening_v2.py` (`v1.0.0`) executes Stages 1–6 only; Stage 7 will ship as a separate module/function (`stage7_lateral_3d_candidates`) in `v1.1.0` so that the archived `v1.0.0` release remains reproducible.
-
-When expanding outward from an on-axis equalization station across a DEM raster, raw thresholding (`err = |α1(x, y) − α2(x, y)| ≤ θ_tol`) yields broad pixel bands on flat plains. To reduce pixel bands to at most `top_k` discrete candidate stations (`3–10` points), `v1.1.0` applies three sequential masks:
-
-1. **Local relief mask (`relief >= min_relief_m`):** Compute `relief = dem - gaussian_filter(dem, sigma=sigma_bg_px)` (default `sigma_bg_m = 50.0 m`, `min_relief_m = 0.25 m`) to suppress flat alluvial background while retaining mounds, embankments, and bedrock outcrops.
-2. **Stage 1 linear intersection (`line_buffer_mask`):** Rasterize linear segments extracted in `stage1_extract_lines` with a narrow corridor buffer (default `±5.0 m`) and form `cand = (err <= theta_tol) & (relief >= min_relief_m) & line_buffer_mask`.
 3. **Connected-component reduction (`scipy.ndimage.label`):** Group touching `True` pixels in `cand` into connected clusters (`labeled, n = label(cand)`), select the single minimum-error pixel (`argmin(err)`) inside each cluster, sort candidates ascending by `err`, and truncate to `top_k` (default `10`).
