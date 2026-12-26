@@ -24,12 +24,9 @@ pip install -r requirements.txt
 ```bash
 python geodetic_screening_v2.py
 ```
+## Comparative Geodetic Scope
 
-## Development Roadmap (`v1.0.0` → `v1.1.0`)
-
-Release **`v1.0.0`** archives the six-stage screening pipeline (`geodetic_screening_v2.py`) supporting the oblique `LCM(3, 11) = 33` gate (`18° / 198°` and `108° / 288°`), `base-11` and `base-3` modular branching, cardinal fallback routing, and 3D Circle of Apollonius / perpendicular-bisector sightline equalization.
-
-Planned extensions for **`v1.1.0`**—including a coordinate-free **`base-60` metrological & vertex-deflection module** for flat alluvial plains, optional **Stage 7 lateral 3D candidate reduction**, and multi-board DEM/LiDAR tile processing—are outlined in [`ROADMAP.md`](ROADMAP.md).
+This `v1.0.0` release serves strictly as a reproducible first-pass noise filter and target-prioritization tool (`geodetic_screening_v2.py`) across paired monumental anchors. Comparative synthesis across Egypt, southern Mesopotamia, the Bolivian Altiplano, and central Mexico demonstrates that while ancient builders used distinct horizontal arithmetic systems (`base-11`, `base-3`, and `base-60`), every region obeyed identical curved-Earth visibility physics and solved vertical elevation equalization through Circle of Apollonius geometry—either as a finite locus (`R < ∞`) for unequal summit heights or as the limiting perpendicular bisector (`R → ∞`) for equal heights.
 
 ## Author & Related Preprints
 
